@@ -1,0 +1,14 @@
+{
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "columns": 4,
+  "rows": 1,
+  "frameCount": 4,
+  "fps": 8,
+  "width": 64,
+  "height": 16,
+  "animationName": "pulse",
+  "settings": {
+    "ends": false
+  }
+}

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.lua }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        lua: [lua5.4, luajit]
+        include:
+          - { os: ubuntu-latest, lua: lua5.1 }
+          - { os: ubuntu-latest, lua: lua5.3 }
+          - { os: macos-latest, lua: lua }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ${{ matrix.lua }}
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ${{ matrix.lua }}
+          else
+            brew install ${{ matrix.lua }}
+          fi
+      - name: Run the suite
+        run: ${{ matrix.lua }} tests/run.lua
+
+  love:
+    name: LÖVE 11.5 in the real engine (xvfb)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LÖVE
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb
+          if apt-cache show love >/dev/null 2>&1; then
+            sudo apt-get install -y -qq love
+            love --version
+            echo "LOVE=love" >> "$GITHUB_ENV"
+          else
+            sudo apt-get install -y -qq libgl1 libglu1-mesa libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6
+            curl -sSL -o love.appimage https://github.com/love2d/love/releases/download/11.5/love-11.5-x86_64.AppImage
+            chmod +x love.appimage
+            echo "LOVE=./love.appimage --appimage-extract-and-run" >> "$GITHUB_ENV"
+          fi
+      - name: Draw and check pixels
+        run: xvfb-run -a $LOVE tests/love

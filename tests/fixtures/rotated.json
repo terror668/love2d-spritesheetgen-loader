@@ -1,0 +1,98 @@
+{
+  "frames": {
+    "plain.png": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 8,
+        "h": 12
+      }
+    },
+    "trimmed.png": {
+      "frame": {
+        "x": 10,
+        "y": 0,
+        "w": 10,
+        "h": 8
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 3,
+        "y": 5,
+        "w": 10,
+        "h": 8
+      },
+      "sourceSize": {
+        "w": 20,
+        "h": 16
+      }
+    },
+    "turned.png": {
+      "frame": {
+        "x": 24,
+        "y": 0,
+        "w": 10,
+        "h": 6
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 1,
+        "w": 10,
+        "h": 6
+      },
+      "sourceSize": {
+        "w": 16,
+        "h": 10
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    "turned_plain.png": {
+      "frame": {
+        "x": 34,
+        "y": 0,
+        "w": 9,
+        "h": 5
+      },
+      "rotated": true,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 5
+      },
+      "sourceSize": {
+        "w": 9,
+        "h": 5
+      }
+    }
+  },
+  "meta": {
+    "app": "tests/fixtures/make_fixtures.py",
+    "image": "rotated.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 64,
+      "h": 32
+    },
+    "scale": "1"
+  }
+}
