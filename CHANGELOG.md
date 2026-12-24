@@ -2,6 +2,13 @@
 
 All notable changes to this library are documented here. The format follows Keep a Changelog and the versioning follows SemVer.
 
+## 1.0.1 — 2026-12-24
+
+No change to the library.
+
+### Fixed
+- CI: the macOS jobs never ran on 1.0.0. They asked Homebrew for `lua5.4`, an apt name (the formula is `lua@5.4`), and the three jobs per run also waited long enough for a runner to be cancelled. macOS is now one job that installs `lua`, `lua@5.4` and `luajit` by their Homebrew names and runs the suite with each; `actions/checkout` is v5.
+
 ## 1.0.0 — 2026-12-23
 
 ### Added

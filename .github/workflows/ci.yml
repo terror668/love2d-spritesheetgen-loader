@@ -8,34 +8,41 @@ on:
 
 jobs:
   tests:
-    name: Tests (${{ matrix.lua }}, ${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: Tests (${{ matrix.lua }}, ubuntu)
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        lua: [lua5.4, luajit]
-        include:
-          - { os: ubuntu-latest, lua: lua5.1 }
-          - { os: ubuntu-latest, lua: lua5.3 }
-          - { os: macos-latest, lua: lua }
+        lua: [lua5.1, lua5.3, lua5.4, luajit]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install ${{ matrix.lua }}
-        run: |
-          if [ "$RUNNER_OS" = "Linux" ]; then
-            sudo apt-get update -qq && sudo apt-get install -y -qq ${{ matrix.lua }}
-          else
-            brew install ${{ matrix.lua }}
-          fi
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ${{ matrix.lua }}
       - name: Run the suite
         run: ${{ matrix.lua }} tests/run.lua
+
+  tests-macos:
+    name: Tests (Lua 5.4, 5.5 and LuaJIT, macOS)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install lua, lua@5.4 and luajit
+        run: brew install lua lua@5.4 luajit
+      - name: Run the suite with each
+        # lua@5.4 is keg-only, so it is called by its full path; `lua` is whatever version Homebrew ships as current.
+        run: |
+          brew list --versions lua lua@5.4 luajit
+          "$(brew --prefix lua@5.4)/bin/lua" tests/run.lua
+          lua tests/run.lua
+          luajit tests/run.lua
 
   love:
     name: LÖVE 11.5 in the real engine (xvfb)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install LÖVE
         run: |
           sudo apt-get update -qq

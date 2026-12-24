@@ -85,7 +85,7 @@ lua tests/run.lua        # the suite: Lua 5.1, 5.3, 5.4, 5.5 and LuaJIT
 love tests/love          # draws every kind of frame in the real engine and checks where its pixels land
 ```
 
-GitHub Actions runs the suite on Ubuntu and macOS and LÖVE 11.5 under xvfb. `tests/fixtures/rotated.png` is written by `tests/fixtures/make_fixtures.py` (Python standard library only); the other fixtures are copied from the sibling loaders, among them ten frames of a real TexturePacker export with their numbers unchanged.
+GitHub Actions runs the suite on Ubuntu (Lua 5.1, 5.3, 5.4, LuaJIT), on macOS (Lua 5.4, 5.5, LuaJIT) and in LÖVE 11.5 under xvfb. `tests/fixtures/rotated.png` is written by `tests/fixtures/make_fixtures.py` (Python standard library only); the other fixtures are copied from the sibling loaders, among them ten frames of a real TexturePacker export with their numbers unchanged.
 
 ## Limits
 
